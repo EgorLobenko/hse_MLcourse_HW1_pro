@@ -1,0 +1,28 @@
+[project]
+name = "hse-mlcourse-hw1-pro"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ipywidgets>=8.1.9",
+    "joblib>=1.6.0",
+    "matplotlib>=3.8,<=3.10",
+    "numpy>=1.26,<2.4",
+    "pandas>=2.2,<3",
+    "phik>=0.12.5",
+    "plotly>=7.2.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.12,<1.17",
+    "seaborn>=0.13,<0.14",
+    "statsmodels>=0.15.0",
+    "streamlit>=1.67.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "ipython>=9.19.1",
+    "jupyterlab>=4.6.6",
+    "setuptools<82",
+    "tqdm>=4.70.1",
+    "ydata-profiling==4.18.4",
+]
