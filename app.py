@@ -7,28 +7,28 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 
-from features import make_engineered_features
+from src.features import make_engineered_features
 
 st.set_page_config(page_title="Car Price Analytics", layout="wide")
 
-BASE_DIR = Path(__file__).resolve().parent
-TARGET = "selling_price"
 
+TARGET = "selling_price"
+BASE_DIR = Path(__file__).resolve().parent
 
 @st.cache_resource
 def load_model():
-    with open(BASE_DIR / "model.pickle", "rb") as file:
+    with open(BASE_DIR / "models" / "model.pickle", "rb") as file:
         return pickle.load(file)
 
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(BASE_DIR / "eda_numeric.csv")
+    return pd.read_csv(BASE_DIR / "data" / "eda_numeric.csv")
 
 
 model = load_model()
 data = load_data()
-example = pd.read_csv(BASE_DIR / "example_input.csv")
+example = pd.read_csv(BASE_DIR / "data" / "example_input.csv")
 
 st.title("Car Price Analytics")
 st.caption("HSE | Machine Learning")
